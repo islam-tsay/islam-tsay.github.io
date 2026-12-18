@@ -13,6 +13,8 @@
     arrow: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     external: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     up: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    github: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="currentColor"/></svg>',
+    linkedin: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.6 5.8h2.4v7.2H3.6V5.8zm1.2-3.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM7.4 5.8h2.3v1c.3-.6 1.1-1.2 2.3-1.2 2.4 0 2.9 1.6 2.9 3.6v3.8h-2.4v-3.4c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8v3.4H7.4V5.8z" fill="currentColor"/></svg>',
     mail: '<svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="2.2" y="4" width="13.6" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m3 5.5 6 4.4 6-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
@@ -225,10 +227,10 @@
       links.push({ href: `mailto:${site.email}`, label: 'Send an email', cls: 'btn--primary', icon: ICON.mail, external: false });
     }
     if (site.github) {
-      links.push({ href: site.github, label: 'Find me on GitHub', cls: site.email ? 'btn--ghost' : 'btn--primary', icon: ICON.external, external: true });
+      links.push({ href: site.github, label: 'Find me on GitHub', cls: site.email ? 'btn--ghost' : 'btn--primary', icon: ICON.github, external: true });
     }
     if (site.linkedin) {
-      links.push({ href: site.linkedin, label: 'Connect on LinkedIn', cls: 'btn--ghost', icon: ICON.external, external: true });
+      links.push({ href: site.linkedin, label: 'Connect on LinkedIn', cls: 'btn--ghost', icon: ICON.linkedin, external: true });
     }
     links.push({ href: '#top', label: 'Return to the surface', cls: 'btn--ghost', icon: ICON.up, external: false });
 
