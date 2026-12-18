@@ -781,7 +781,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   align-items: flex-start;
   gap: 13px;
   max-width: 480px;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 13px 15px;
   border: 1px solid rgba(158, 184, 230, 0.18);
   border-left: 2px solid rgba(140, 198, 255, 0.5);
@@ -857,6 +857,21 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
 .door-slot--tall .door__img { width: auto; height: 100%; }
 .door-slot--left.door-slot--tall .door { margin-left: calc(var(--door-side-w) * -0.08); }
 .door-slot--right.door-slot--tall .door { margin-right: calc(var(--door-side-w) * -0.08); }
+
+/* Desktop: the side doors stand on the open stone floor a little in from the
+   screen edges, fully visible beside the center gate. */
+@media (min-width: 961px) {
+  .door-slot--left { left: clamp(16px, 15vw, 300px); align-items: center; }
+  .door-slot--right { right: clamp(16px, 15vw, 300px); align-items: center; }
+  .door-slot--left.door-slot--tall .door,
+  .door-slot--right.door-slot--tall .door { margin-left: 0; margin-right: 0; }
+  .door-slot--left .door__sign,
+  .door-slot--right .door__sign { align-items: center; padding: 0 8px 14px; text-align: center; }
+  .door-slot--left .door__meta,
+  .door-slot--right .door__meta { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 2px; }
+  .door-slot--left .door__cat,
+  .door-slot--right .door__cat { overflow: visible; text-overflow: clip; }
+}
 
 .door__sign {
   position: relative;
@@ -1120,21 +1135,6 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   font-size: 0.54rem;
   letter-spacing: 0.18em;
   line-height: 1.4;
-}
-.work-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  margin-top: 14px;
-}
-.work-foot p {
-  margin: 0;
-  color: #cfdcf2;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 500;
-  text-shadow: 0 2px 14px rgba(2, 5, 14, 0.9);
 }
 .noscript-note { color: var(--ink-soft); font-size: 0.95rem; }
 
@@ -1702,8 +1702,7 @@ body.touch-active .touch-controls { display: flex; }
     padding-top: clamp(72px, 8.5vh, 96px);
   }
   .section--work .section-intro { line-height: 1.65; }
-  .ledge-hint { margin-top: 10px; padding: 9px 12px; font-size: 0.76rem; }
-  .work-foot { margin-top: 8px; }
+  .ledge-hint { padding: 9px 12px; font-size: 0.76rem; }
   .door-hall {
     --door-center-w: clamp(220px, min(25vw, 43vh), 380px);
     --door-side-w: clamp(190px, min(22vw, 40vh), 330px);
@@ -1768,8 +1767,6 @@ body.touch-active .touch-controls { display: flex; }
   .sample-tag { padding: 2px 7px; font-size: 0.5rem; }
 
   .section--work { padding: 100px 0 0; }
-  .work-foot { gap: 8px 14px; margin-top: 16px; }
-  .work-foot p { font-size: 1rem; }
   .door-hall {
     --door-center-w: clamp(196px, 52vw, 250px);
     --door-side-w: clamp(150px, 42vw, 220px);

@@ -33,9 +33,9 @@
     const delay = (index * 0.12).toFixed(2);
     // Each project can bring its own door art. The default is the dark gate.
     const art = p.door || {};
-    const artSrc = art.src || 'assets/media/door-gate.png';
-    const artW = Number(art.width) || 827;
-    const artH = Number(art.height) || 821;
+    const artSrc = art.src || 'assets/media/door-gate.webp';
+    const artW = Number(art.width) || 914;
+    const artH = Number(art.height) || 898;
     const tall = !!(art.tall && position !== 'center');
     const slotClass = `door-slot door-slot--${position}${tall ? ' door-slot--tall' : ''} reveal`;
     const sample = p.sample

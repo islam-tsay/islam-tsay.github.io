@@ -18,68 +18,70 @@ window.PORTFOLIO_SITE = {
 
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "vesper",
+    id: "inkantation",
     number: "01",
-    title: "Vesper",
-    category: "Web App · Product Design",
+    title: "Inkantation",
+    category: "Dungeon Crawler · Pixel Art",
     year: "2026",
-    sample: true,
+    sample: false,
     featured: true,
-    summary: "A quiet journaling app that pairs daily notes with the phases of the moon.",
-    description: "Vesper began with a simple question: what if a journal felt less like a feed and more like a nightly ritual? The answer is a calm, dark interface that meets you where you are, saves drafts offline, and reflects your mood back through the lunar cycle. I shaped the product from first sketches through the front-end build.",
-    role: "Product design & frontend",
-    timeline: "6 weeks",
-    format: "Web app",
+    summary: "A top-down pixel-art dungeon crawler where your brush is your weapon and your ink is your life.",
+    description: "Inkantation is a top-down pixel-art dungeon crawler. Walk through the dungeon, open chests to find new tools and spells, and defeat every enemy in your way. Each enemy is weak to one spell: paint that symbol over the enemy to defeat it, but a wrong spell only hurts it. Save your ink, because every stroke counts. I made it with Matthew Buzzetti for the JAC CS Game Jam 2026, built in Unity 6.",
+    role: "Design & development",
+    timeline: "JAC CS Game Jam 2026",
+    format: "Web & PC game",
     highlights: [
-      "Mood-first entries that take under a minute to write.",
-      "A moon-phase visual system that grows with each check-in.",
-      "Offline-first drafts with a gentle sync when you return."
+      "Draw spell symbols with the mouse. Each symbol is a real stroke on screen.",
+      "Slash with the black ink brush, dash to dodge, and spend red ink to cast spells.",
+      "Slimes, wisps, goblin scouts, and a boss that switches weakness when it enrages."
     ],
-    stack: ["React", "TypeScript", "Supabase", "Motion"],
-    media: {
-      type: "video",
-      poster: "assets/media/project-vesper.jpg",
-      sources: [
-        { src: "assets/media/project-vesper-demo.webm", type: "video/webm" },
-        { src: "assets/media/project-vesper-demo.mp4", type: "video/mp4" }
-      ],
-      alt: "The Vesper journaling app shown on a laptop, tablet, and beside a notebook."
-    },
-    links: []
-  },
-  {
-    id: "tidelore",
-    number: "02",
-    title: "Tidelore",
-    category: "Mobile App · Field Guide",
-    year: "2026",
-    sample: true,
-    featured: false,
-    summary: "An offline field guide to the coast — tide charts, shoreline maps, and notes on what lives between the tides.",
-    description: "Tidelore is a pocket companion for slow walks by the sea. It keeps shoreline maps, tide windows, and hand-written species notes in one place, even when the signal drops. The design leans on deep sea greens, fine map lines, and large, glove-friendly controls for use outdoors.",
-    role: "Product design & frontend",
-    timeline: "5 weeks",
-    format: "Mobile app",
-    highlights: [
-      "Offline maps and tide tables for long stretches of coast.",
-      "A calm, high-contrast interface made for reading in daylight.",
-      "Species notes written for curious beginners, not experts."
-    ],
-    stack: ["React Native", "MapLibre", "SQLite", "Figma"],
+    stack: ["Unity 6", "C#", "Pixel Art"],
     media: {
       type: "image",
-      src: "assets/media/project-tidelore.jpg",
-      alt: "A phone standing on dark coastal rock at dusk, showing the Tidelore shoreline map.",
-      width: 1248,
-      height: 832
+      src: "assets/media/project-inkantation.jpg",
+      alt: "The Inkantation victory screen: a pixel-art dungeon room beside a spell book of Flame, Wind, Frost, and Bolt symbols.",
+      width: 1280,
+      height: 754
+    },
+    links: [
+      { label: "Play on itch.io", url: "https://islam-tsay.itch.io/inkantation", primary: true }
+    ]
+  },
+  {
+    id: "gaz-ligthers",
+    number: "02",
+    title: "The Gaz Ligthers",
+    category: "Web Game · Card Battle",
+    year: "2026",
+    sample: false,
+    featured: false,
+    summary: "A web game that mixes Yu-Gi-Oh! and Pokémon — pick your team, spend elixir, and duel with your cards.",
+    description: "The Gaz Ligthers is a browser card game that blends the card-duel feel of Yu-Gi-Oh! with the creatures of Pokémon. You pick your team from a roster of Pokémon, each with its own elixir cost, HP, attack, defense, and abilities, then take turns in a fast card battle. I built the game logic, card system, and interface for the web.",
+    role: "Game design & front-end",
+    timeline: "Class project",
+    format: "Web game",
+    highlights: [
+      "Deck of Pokémon cards, each with an elixir cost, HP, attack, defense, and abilities.",
+      "Team selection with search, sort, and add cards by name or ID.",
+      "Turn-based duels that play like a card game in the browser."
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    media: {
+      type: "image",
+      src: "assets/media/project-gaz-ligthers.jpg",
+      alt: "The Gaz Ligthers game screen: a team picker with Pokémon cards and elixir costs.",
+      width: 1280,
+      height: 800
     },
     door: {
       src: "assets/media/door-left.webp",
-      width: 595,
-      height: 900,
+      width: 655,
+      height: 1135,
       tall: true
     },
-    links: []
+    links: [
+      { label: "Play the game", url: "https://islam-tsay.github.io/Web-1-Final-Project_The_Gaz_Ligthers/", primary: true }
+    ]
   },
   {
     id: "lantern",
@@ -109,8 +111,8 @@ window.PORTFOLIO_PROJECTS = [
     },
     door: {
       src: "assets/media/door-right.webp",
-      width: 519,
-      height: 900,
+      width: 549,
+      height: 1053,
       tall: true
     },
     links: []
