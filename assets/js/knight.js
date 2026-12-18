@@ -2,9 +2,9 @@
  * The Knight — a tiny playable overlay.
  *
  * - Scroll down to launch upward; gravity brings you back down when scrolling stops.
- * - A / D walk, W jump (hold for a higher jump), S fast-fall or drop through a project door.
+ * - A / D walk, W jump (hold for a higher jump), S fast-fall.
  * - Walk into a project door in the door hall to step inside and open that project.
- * - J swings the nail. Project doors are one-way platforms along their top edge.
+ * - J swings the nail.
  */
 (() => {
   'use strict';

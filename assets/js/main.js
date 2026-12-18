@@ -50,9 +50,8 @@
             ${sample}
           </p>
           <h3 class="door__title">${title}</h3>
-          <p class="door__enter">Open the case ${ICON.arrow}</p>
         </div>
-        <button class="door" type="button" data-platform data-project-id="${id}" data-open-project="${id}" aria-label="Open ${title} project details">
+        <button class="door" type="button" data-project-id="${id}" data-open-project="${id}" aria-label="Open ${title} project details">
           <span class="door__light" aria-hidden="true"></span>
           <img class="door__img" src="${esc(artSrc)}" alt="" width="${artW}" height="${artH}" draggable="false">
         </button>
@@ -294,17 +293,12 @@
   function initHeader() {
     const header = $('#site-header');
     const progress = $('#scroll-progress-bar');
-    const hero = $('#top');
 
     const update = () => {
       const y = window.scrollY || window.pageYOffset || 0;
       if (header) header.classList.toggle('is-scrolled', y > 24);
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progress) progress.style.transform = `scaleX(${clamp(y / max, 0, 1).toFixed(4)})`;
-      if (hero && !prefersReduced) {
-        const shift = Math.min(y, hero.offsetHeight) * 0.14;
-        hero.style.setProperty('--hero-shift', shift.toFixed(1));
-      }
     };
 
     let ticking = false;
@@ -384,6 +378,50 @@
     });
   }
 
+  /* --------------------------- Page backdrop --------------------------- */
+
+  // One long shaft painting scrolls with the page. Fit it so it always covers
+  // the page and the doors' feet rest on the cobbled terrace, a little way in
+  // from its back edge, as if the doors stand on the painted stone floor.
+  function initPageBackdrop() {
+    const art = $('.page-bg__shaft');
+    const floor = $('#work .work__floor');
+    if (!art || !floor) return;
+    const IMG_W = 1200;
+    const IMG_H = 3000;
+    const FLOOR_Y = 1390; // a short way into the painted terrace, in image pixels
+
+    const fit = () => {
+      const vw = window.innerWidth;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const floorTop = floor.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      if (!vw || !docH || !floorTop) return;
+      const scale = Math.max(
+        vw / IMG_W,
+        docH / IMG_H,
+        floorTop / FLOOR_Y,
+        (docH - floorTop) / (IMG_H - FLOOR_Y)
+      );
+      const w = IMG_W * scale;
+      const h = IMG_H * scale;
+      art.style.width = `${w.toFixed(1)}px`;
+      art.style.height = `${h.toFixed(1)}px`;
+      art.style.left = `${((vw - w) / 2).toFixed(1)}px`;
+      art.style.top = `${(floorTop - FLOOR_Y * scale).toFixed(1)}px`;
+    };
+
+    let raf = 0;
+    const queue = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => { raf = 0; fit(); });
+    };
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    fit();
+  }
+
   /* ------------------------------- Boot --------------------------------- */
 
   function init() {
@@ -391,6 +429,7 @@
     renderContact();
     seedSpores();
     initHeader();
+    initPageBackdrop();
     initScrollSpy();
     initMenu();
     initDialog();

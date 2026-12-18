@@ -16,8 +16,8 @@ Then open `http://127.0.0.1:4173`.
 
 - **Scroll down** — the Knight lifts upward. Slow scrolling lifts him gently; fast scrolling lifts him harder, up to a calm top speed. Gravity brings him back down when scrolling stops.
 - **A / D** — walk left and right. In the door hall, hold **A** or **D** while the Knight stands in front of a project door to go inside and open that project. When you close the project, he steps back out beside the door.
-- **W** — jump (hold for a higher jump). Press **W** again in mid-air to double jump. The second jump is always a full jump, even on a quick tap. You can land on the top edge of every project door in the door hall.
-- **S** — fast-fall, or drop through a project door you are standing on.
+- **W** — jump (hold for a higher jump). Press **W** again in mid-air to double jump. The second jump is always a full jump, even on a quick tap.
+- **S** — fast-fall.
 - **J** — swing the nail.
 - On touch screens, use the on-screen buttons.
 
@@ -40,7 +40,7 @@ Everything you will usually change is in **`assets/js/projects.js`**:
     - `{ type: "video", poster: "assets/media/poster.jpg", sources: [{ src: "assets/media/demo.webm", type: "video/webm" }, { src: "assets/media/demo.mp4", type: "video/mp4" }], alt: "..." }`
   - `door` — optional door art for that project, for example `{ src: "assets/media/door-left.webp", width: 595, height: 900, tall: true }` (left door) or `{ src: "assets/media/door-right.webp", width: 519, height: 900, tall: true }` (right door). A side door with `tall: true` keeps the side-door height and peeks in from the screen edge. If you leave `door` out, the door uses `assets/media/door-gate.png`.
 
-To add a new project, copy an entry in `PORTFOLIO_PROJECTS` and give it a unique `id`. The project with `featured: true` stands in the big center door. The next two projects take the left and right doors. Extra projects appear as small buttons under the heading. The door hall, details window and Knight platforms update automatically.
+To add a new project, copy an entry in `PORTFOLIO_PROJECTS` and give it a unique `id`. The project with `featured: true` stands in the big center door. The next two projects take the left and right doors. Extra projects appear as small buttons under the heading. The door hall and details window update automatically.
 
 The current three projects (**Vesper**, **Tidelore**, **Lantern's Echo**) and their media are sample content. Replace them with your own work.
 
@@ -51,8 +51,8 @@ index.html                 Page structure and section copy
 assets/css/styles.css      Theme, layout, door hall, responsive rules
 assets/js/projects.js      Editable site settings and project data
 assets/js/main.js          Door hall, project details window, menu, reveals, spores
-assets/js/knight.js        Playable Knight: sprites, physics, scroll launch, platforms
-assets/media/              Hero image, hall background, door art, project images and demo film
+assets/js/knight.js        Playable Knight: sprites, physics, scroll launch
+assets/media/              Long shaft background painting, door art, project images and demo film
 assets/fonts/              Local Cormorant Garamond and Outfit fonts
 spritesForHollow/          Knight sprite sheets
 ```
@@ -60,7 +60,7 @@ spritesForHollow/          Knight sprite sheets
 ## Notes
 
 - The project film uses both WebM and MP4 sources for browser support.
-- The center door uses `assets/media/door-gate.png`. The left door uses `assets/media/door-left.webp` and the right door uses `assets/media/door-right.webp` (both set in `assets/js/projects.js`). The cavern hall behind them is `assets/media/project-hall.jpg`.
+- The center door uses `assets/media/door-gate.png`. The left door uses `assets/media/door-left.webp` and the right door uses `assets/media/door-right.webp` (both set in `assets/js/projects.js`). The whole page sits on one long stone shaft painting, `assets/media/shaft.webp` (3600 × 9000), that scrolls with the page. A small script fits it so it always covers the page and the doors' feet rest on the cobbled stone terrace in the painting. Soft dark fades behind the text in each section keep it easy to read.
 - The site respects `prefers-reduced-motion` for decorative motion.
 - GitHub Pages can serve this repository directly from the `main` branch root; no build or workflow is required.
 - This is a fan-made theme. Hollow Knight is by Team Cherry; this project is not affiliated with them.
