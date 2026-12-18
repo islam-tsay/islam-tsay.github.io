@@ -8,12 +8,12 @@
  *   - door: optional door art, e.g. { src, width, height, tall: true }
  *   - sample: false  (removes the small "Sample" tag from the card)
  *
- * Set `email` or `linkedin` below to add contact buttons automatically.
+ * Set `email` below to add a contact button automatically.
  */
 window.PORTFOLIO_SITE = {
   email: "",
   github: "https://github.com/islam-tsay",
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/in/islam-mohammad-b82200309/"
 };
 
 window.PORTFOLIO_PROJECTS = [
@@ -84,30 +84,30 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "lantern",
+    id: "kotlins-keep",
     number: "03",
-    title: "Lantern's Echo",
-    category: "Browser Game · Interactive Story",
-    year: "2025",
-    sample: true,
+    title: "Kotlin's Keep",
+    category: "Android Game · Card Crawler",
+    year: "2026",
+    sample: false,
     featured: false,
-    summary: "A small atmospheric platformer about carrying one last spark through a forgotten ruin.",
-    description: "Lantern's Echo is a short browser game built around light and momentum. You guide a tiny traveler through a quiet ruin, waking stone lanterns and nudging old mechanisms back to life. I handled the game design, code, animation, and pixel art, and kept the whole thing playable in under ten minutes.",
-    role: "Game design, code & pixel art",
-    timeline: "4 weeks",
-    format: "Browser game",
+    summary: "An Android card-based dungeon crawler that turns the classic card game Scoundrel into a roguelite you can play on your phone.",
+    description: "Kotlin's Keep is an Android card-based dungeon crawler built by a student team. Each room holds four active cards: monsters, weapons, potions and shields. Fight monsters with your health and gear, drink potions to heal, equip shields to absorb damage, and clear each room to go deeper. Find and equip relics with passive powers, then spend your gold in the shop between runs. The app uses Firebase for sign-in and synced game data, and it includes an interactive tutorial. I built it with Matthew Buzzetti, Darcy Dilio and Sean LePage, using Kotlin and Jetpack Compose in Android Studio.",
+    role: "Android development, team of four",
+    timeline: "Class team project",
+    format: "Android app",
     highlights: [
-      "Momentum-based movement that is easy to learn and soft to master.",
-      "Hand-placed lantern puzzles that never need a tutorial.",
-      "A tiny synthesized soundtrack that reacts to the light around you."
+      "Dungeon rooms of four cards: monsters, weapons, potions and shields.",
+      "Relics give passive powers, and the shop sells upgrades between runs.",
+      "Firebase sign-in and cloud save, plus an interactive how-to-play tutorial."
     ],
-    stack: ["Canvas", "JavaScript", "Web Audio", "Aseprite"],
+    stack: ["Kotlin", "Jetpack Compose", "Firebase", "Android Studio"],
     media: {
       type: "image",
-      src: "assets/media/project-lantern.jpg",
-      alt: "A cloaked traveler with a glowing spark standing on a mossy stone ledge inside an ancient ruin.",
-      width: 1392,
-      height: 752
+      src: "assets/media/project-kotlins-keep.jpg",
+      alt: "The Kotlin's Keep splash art: a hooded figure behind five fantasy characters, under the Stack n' Slash — Kotlin's Keep logo.",
+      width: 1280,
+      height: 580
     },
     door: {
       src: "assets/media/door-right.webp",
@@ -115,6 +115,8 @@ window.PORTFOLIO_PROJECTS = [
       height: 1053,
       tall: true
     },
-    links: []
+    links: [
+      { label: "View the code on GitHub", url: "https://github.com/MatthewBuzzetti/Fulleringer-Co", primary: true }
+    ]
   }
 ];

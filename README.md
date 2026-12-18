@@ -29,7 +29,7 @@ The Knight uses the sprites in `spritesForHollow/`:
 
 Everything you will usually change is in **`assets/js/projects.js`**:
 
-- `PORTFOLIO_SITE` — add your `email` or `linkedin` URL. Contact buttons appear automatically. `github` is already set.
+- `PORTFOLIO_SITE` — add your `email` URL. Contact buttons appear automatically. `github` and `linkedin` are already set.
 - `PORTFOLIO_PROJECTS` — the projects. Each entry supports:
   - `title`, `number`, `category`, `year`, `summary`, `description`
   - `role`, `timeline`, `format`, `highlights`, `stack`
@@ -42,7 +42,7 @@ Everything you will usually change is in **`assets/js/projects.js`**:
 
 To add a new project, copy an entry in `PORTFOLIO_PROJECTS` and give it a unique `id`. The project with `featured: true` stands in the big center door. The next two projects take the left and right doors. Extra projects appear as small buttons under the heading. The door hall and details window update automatically.
 
-**Lantern's Echo** and its media are sample content. **Inkantation** and **The Gaz Ligthers** are real projects and link to their live games.
+All three projects are real: **Inkantation** and **The Gaz Ligthers** link to their live games, and **Kotlin's Keep** links to its GitHub repository.
 
 ## Project layout
 
