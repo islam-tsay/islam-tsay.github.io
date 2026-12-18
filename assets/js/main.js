@@ -378,6 +378,33 @@
     });
   }
 
+  // Links to the door hall scroll so its floor sits at the bottom of the view.
+  // The hall fits one screen on most sizes; on short windows this lands on the
+  // floor line too, so the Knight can walk straight into a door.
+  function initWorkLinks() {
+    const work = $('#work');
+    if (!work) return;
+    const go = (behavior) => {
+      const top = work.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      const bottom = top + work.offsetHeight;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.min(max, Math.max(0, bottom - window.innerHeight));
+      window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : behavior });
+    };
+
+    document.addEventListener('click', (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href="#work"]') : null;
+      if (!link) return;
+      e.preventDefault();
+      go('smooth');
+      if (window.history && typeof history.pushState === 'function') history.pushState(null, '', '#work');
+    });
+
+    const settle = () => { if (window.location.hash === '#work') go('auto'); };
+    window.requestAnimationFrame(settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  }
+
   /* --------------------------- Page backdrop --------------------------- */
 
   // One long shaft painting scrolls with the page. Fit it so it always covers
@@ -429,6 +456,7 @@
     renderContact();
     seedSpores();
     initHeader();
+    initWorkLinks();
     initPageBackdrop();
     initScrollSpy();
     initMenu();

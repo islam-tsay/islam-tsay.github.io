@@ -1694,6 +1694,23 @@ body.touch-active .touch-controls { display: flex; }
 
 /* ----------------------------- Responsive ------------------------------ */
 
+/* Short desktop windows: make the whole door hall fit one screen, so its floor
+   sits at the bottom of the view and the Knight can walk into a door. */
+@media (min-width: 961px) and (max-height: 899px) {
+  .section--work {
+    min-height: 100svh;
+    padding-top: clamp(72px, 8.5vh, 96px);
+  }
+  .section--work .section-intro { line-height: 1.65; }
+  .ledge-hint { margin-top: 10px; padding: 9px 12px; font-size: 0.76rem; }
+  .work-foot { margin-top: 8px; }
+  .door-hall {
+    --door-center-w: clamp(220px, min(25vw, 43vh), 380px);
+    --door-side-w: clamp(190px, min(22vw, 40vh), 330px);
+    padding-top: clamp(10px, 2vh, 28px);
+  }
+}
+
 @media (max-width: 960px) {
   .section-head { grid-template-columns: 1fr; align-items: start; gap: 22px; }
   .section-head__right { padding-bottom: 0; }
