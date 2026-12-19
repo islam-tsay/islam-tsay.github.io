@@ -8,21 +8,21 @@
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;
-  src: url('../fonts/cormorant-latin.woff2') format('woff2');
+  src: url('/assets/fonts/cormorant-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Cormorant Garamond';
   font-style: italic;
   font-weight: 500 600;
   font-display: swap;
-  src: url('../fonts/cormorant-italic-latin.woff2') format('woff2');
+  src: url('/assets/fonts/cormorant-italic-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Outfit';
   font-style: normal;
   font-weight: 300 600;
   font-display: swap;
-  src: url('../fonts/outfit-latin.woff2') format('woff2');
+  src: url('/assets/fonts/outfit-latin.woff2') format('woff2');
 }
 
 :root {
@@ -113,7 +113,7 @@ body::before {
   left: 0;
   width: 100%;
   aspect-ratio: 2 / 5;
-  background: url('../media/shaft.webp') 50% 50% / 100% 100% no-repeat;
+  background: url('/assets/media/shaft.webp') 50% 50% / 100% 100% no-repeat;
 }
 
 /* Subtle film grain above the page, below the header and dialogs */
@@ -1218,6 +1218,83 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   color: var(--ink-soft);
   font-size: 0.97rem;
   line-height: 1.82;
+}
+
+/* Work experience cards */
+.experience-list {
+  display: grid;
+  gap: 20px;
+}
+.experience-card__period {
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.experience-card {
+  padding: 26px 28px 28px;
+  border: 1px solid rgba(151, 196, 184, 0.16);
+  border-left: 2px solid rgba(140, 198, 255, 0.5);
+  background: rgba(12, 22, 46, 0.58);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.7);
+}
+.experience-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+.experience-card__role {
+  margin: 0;
+  color: #f0efe1;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.experience-card__org {
+  margin: 4px 0 0;
+  color: var(--mist);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.experience-card__summary {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+.experience-card__points {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.experience-card__points li {
+  position: relative;
+  padding-left: 19px;
+  color: #b8cdc6;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.experience-card__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  opacity: 0.8;
+  transform: rotate(45deg);
 }
 
 .pillars {
